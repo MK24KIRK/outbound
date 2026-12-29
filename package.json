@@ -1,0 +1,22 @@
+{
+  "name": "outbound",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "phone": "npm run build && vite preview --host --strictPort",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "sim": "tsx sim/report.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}
