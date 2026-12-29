@@ -72,6 +72,8 @@ function attempt(h: RngHolder, r: Rules): GameMap | null {
     const count = row === 0 || row === depth ? 1 : sizes[row - 1]
     const ids: number[] = []
     const gap = MAP_W / count
+    // Richer ground lies toward the Hush: the best systems are the ones that fall first.
+    const lean = 1 + T.richTilt * ((2 * row) / depth - 1)
     for (let i = 0; i < count; i++) {
       const id = systems.length
       const single = count === 1
@@ -80,7 +82,7 @@ function attempt(h: RngHolder, r: Rules): GameMap | null {
       const roll = next(h)
       systems.push({
         id, name: names[id], x: Math.round(x), y: Math.round(y),
-        rich: roll < r.rich3 ? 3 : roll < r.rich3 + T.rich2 ? 2 : 1,
+        rich: roll < r.rich3 * lean ? 3 : roll < (r.rich3 + T.rich2) * lean ? 2 : 1,
         slots: int(h, 2, 4),
         bright: next(h) < T.bright,
         relic: next(h) < T.relic,
@@ -120,7 +122,7 @@ function attempt(h: RngHolder, r: Rules): GameMap | null {
   }
 
   const home = rows[0][0], origin = rows[depth][0]
-  const middle = rows.flatMap((ids, row) => (row / depth >= 1 / 3 && row / depth <= 2 / 3 ? ids : []))
+  const middle = rows.flatMap((ids, row) => (row / depth >= T.anchorLo && row / depth <= T.anchorHi ? ids : []))
   const candidates = shuffle(h, middle.filter(id => twoRoutes(systems.length, lanes, home, id)))
   const want = int(h, 2, 3)
   const anchors: number[] = []

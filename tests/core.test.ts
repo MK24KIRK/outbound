@@ -40,8 +40,8 @@ describe('map generator', () => {
       expect(anchors.length).toBeLessThanOrEqual(drift >= 3 ? 2 : 3)
       for (const a of anchors) {
         expect(twoRoutes(n, m.lanes, m.home, a.id)).toBe(true)
-        expect(d[a.id] / d[m.origin]).toBeGreaterThanOrEqual(1 / 3)
-        expect(d[a.id] / d[m.origin]).toBeLessThanOrEqual(2 / 3)
+        expect(d[a.id] / d[m.origin]).toBeGreaterThanOrEqual(T.anchorLo)
+        expect(d[a.id] / d[m.origin]).toBeLessThanOrEqual(T.anchorHi)
       }
       expect(neighbours(m.lanes, m.home).some(x => m.systems[x.id].rich === 2)).toBe(true)
       expect(m.lanes.every(l => l.len >= 1 && l.len <= 3)).toBe(true)

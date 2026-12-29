@@ -11,10 +11,10 @@ export const T = {
     bulwark: { m: 10, e: 4 },
   } as Record<StructKind, { m: number; e: number }>,
   gate: [
-    { m: 45, e: 25 },
-    { m: 65, e: 45 },
-    { m: 90, e: 65 },
-    { m: 130, e: 100 },
+    { m: 36, e: 20 },
+    { m: 52, e: 36 },
+    { m: 72, e: 52 },
+    { m: 104, e: 80 },
   ],
   replicate: { m: 12, turns: 2, foundryM: 8, foundryTurns: 1 },
   collector: 2,
@@ -24,12 +24,17 @@ export const T = {
   thresholds: [10, 25, 45, 70, 100],
   thresholdStep: 35,
   /** `fast` must be `slow - 1`: a bigger step would let a later fall spread sooner, so Bulwarks could backfire. */
-  hush: { wake: 14, wakeD2: 11, wakeD8: 6, slow: 4, fast: 3, speedup: 28, speedupD6: 17 },
+  hush: { wake: 14, wakeD2: 10, wakeD8: 6, slow: 3, fast: 2, speedup: 28, speedupD6: 17 },
   bulwark: { delay: 3, deep: 5, delayD8: 2 },
   rich3: 0.25,
   rich2: 0.4,
   relic: 1 / 6,
   bright: 0.35,
+  /** Anchors sit this share of the way from Home to the Hush origin, so growing means building past them. */
+  anchorLo: 0.14,
+  anchorHi: 0.4,
+  /** How far richness leans to the Hush side: 0 is even, 1 leaves no rich systems next to Home. */
+  richTilt: 0.8,
 }
 
 export const MAX_DRIFT = 8

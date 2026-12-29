@@ -1,6 +1,6 @@
 import { hushTimes, type State } from '../core/index.ts'
 
-/** A fixed map, chosen for a rich neighbour, a nearby Relic, three Anchors and room for mistakes. */
+/** A fixed map, chosen for a rich neighbour, a nearby Relic, two Anchors close to Home and room for mistakes. */
 export const TUTORIAL_SEED = 124
 
 export interface Step { title: string; text: string; done: (s: State) => boolean; /** Read, not done: waits for a tap. */ read?: boolean }
